@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <AssemblyName>RvtLoader</AssemblyName>
+    <RootNamespace>RvtLoader</RootNamespace>
+    <Version>1.0.0</Version>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\build\</OutputPath>
+    <GameDir Condition="'$(GameDir)' == ''">$(REPO_GAME_DIR)</GameDir>
+    <CopyToGame Condition="'$(CopyToGame)' == ''">true</CopyToGame>
+  </PropertyGroup>
+
+  <Target Name="CheckGameDir" BeforeTargets="BeforeBuild">
+    <Error Condition="'$(GameDir)' == '' or !Exists('$(GameDir)\REPO_Data\Managed\Sirenix.Serialization.dll')" Text="R.E.P.O. game folder not found. Pass -p:GameDir=&quot;path\to\game&quot; or set REPO_GAME_DIR." />
+  </Target>
+
+  <Target Name="CopyToGame" AfterTargets="Build" Condition="'$(CopyToGame)' == 'true'">
+    <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll" DestinationFolder="$(GameDir)\REPO_Data\Managed" />
+    <Message Importance="high" Text="Copied $(AssemblyName).dll to $(GameDir)\REPO_Data\Managed" />
+  </Target>
+</Project>

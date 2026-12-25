@@ -1,0 +1,15 @@
+# Build output
+bin/
+obj/
+build/
+*.dll
+*.pdb
+*.exe
+*.log
+
+# Local game copies, backups and reverse-engineering artifacts
+backup/
+bepinex-backup/
+decompiled/
+plugins-off/
+*.orig
